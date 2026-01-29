@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .login-box, .dashboard {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            width: 300px;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .dashboard {
+            display: none;
+            width: 400px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box" id="login-box">
+        <h2>Admin Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="adminLogin()">Login</button>
+        <p id="error" style="color: red;"></p>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <h2>Admin Panel</h2>
+        <p>Welcome, Admin!</p>
+        <table>
+            <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Password</th>
+            </tr>
+            <tbody id="user-list"></tbody>
+        </table>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        const admins = [
+            { username: "admin", password: "admin123" },
+        ];
+
+        const users = [
+            { id: 1, username: "shubham", password: "shubham123" },
+            { id: 2, username: "amita", password: "amita111" },
+            { id: 3, username: "rhoit", password: "amita" },
+            { id: 4, username: "shubham", password: "shubham123" },
+            { id: 5, username: "shubham", password: "shubham123" },
+            { id: 6, username: "amita", password: "amita111" },
+            { id: 7, username: "shubham", password: "shubham123" },
+            { id: 8, username: "rhoit", password: "amita" },
+            { id: 9, username: "shubham", password: "shubham123" },
+            { id: 10, username: "amita", password: "amita111" }
+        ];
+        
+        function adminLogin() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            
+            let validUser = admins.find(admin => admin.username === user && admin.password === pass);
+            
+            if (validUser) {
+                document.getElementById("login-box").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+                displayUsers();
+            } else {
+                document.getElementById("error").innerText = "Invalid credentials!";
+            }
+        }
+
+        function displayUsers() {
+            let userList = document.getElementById("user-list");
+            userList.innerHTML = "";
+            users.forEach(user => {
+                let row = `<tr><td>${user.id}</td><td>${user.username}</td><td>${user.password}</td></tr>`;
+                userList.innerHTML += row;
+            });
+        }
+        
+        function logout() {
+            document.getElementById("login-box").style.display = "block";
+            document.getElementById("dashboard").style.display = "none";
+        }
+    </script>
+</body>
+</html>
